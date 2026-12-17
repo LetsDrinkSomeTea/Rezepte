@@ -150,12 +150,19 @@ function ics(r, { ziel, schritte }) {
   const f = d => `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
   const now = new Date(), stamp = `${now.getUTCFullYear()}${p(now.getUTCMonth() + 1)}${p(now.getUTCDate())}T${p(now.getUTCHours())}${p(now.getUTCMinutes())}00Z`;
   const t = s => s.replace(/[\\;,]/g, m => '\\' + m);
-  const ev = schritte.map((s, i) => [
+  // Nur aktive Schritte werden Termine; die folgende Ruhezeit steht in der Beschreibung.
+  const ev = schritte.map((s, i) => {
+    if (s.ruhe) return null;
+    const danach = [];
+    for (let j = i + 1; j < schritte.length && schritte[j].ruhe; j++) danach.push(`${schritte[j].kurz || schritte[j].text}, ${dauer(schritte[j].dauer)}`);
+    const text = s.text + (danach.length ? `. Danach: ${danach.join('; ')}` : '');
+    return [
     'BEGIN:VEVENT', `UID:${r.id}-${f(ziel)}-${i}@rezepte`, `DTSTAMP:${stamp}`,
     `DTSTART:${f(s.start)}`, `DTEND:${f(new Date(s.start.getTime() + (s.dauer || 5) * 60000))}`,
-    `SUMMARY:${t(`${r.name}: ${s.kurz || s.text}`)}`, `DESCRIPTION:${t(s.text)}`,
+    `SUMMARY:${t(`${r.name}: ${s.kurz || s.text}`)}`, `DESCRIPTION:${t(text)}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0M', `DESCRIPTION:${t(`${r.name}: ${s.kurz || s.text}`)}`, 'END:VALARM', 'END:VEVENT',
-  ].join('\r\n'));
+  ].join('\r\n');
+  }).filter(Boolean);
   const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//rezepte//DE', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));

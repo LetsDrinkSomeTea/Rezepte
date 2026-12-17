@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Prüft rezepte/**/*.yaml und inspiration.yaml und baut dist/ (App + data.json).
+
+Aufruf: ./build.py          → baut dist/
+        ./build.py --check  → nur prüfen
+"""
+import json, shutil, sys
+from pathlib import Path
+import yaml
+
+ROOT = Path(__file__).resolve().parent
+KATEGORIEN = {"brot": "Brot", "suess": "Süß", "herzhaft": "Herzhaft", "bar": "Bar"}  # Reihenfolge = Anzeige
+fehler = []
+
+def zutat(z, wo):
+    if isinstance(z, dict) and set(z) == {"gruppe"}:
+        return {"gruppe": str(z["gruppe"])}
+    if not isinstance(z, list) or len(z) < 3:
+        fehler.append(f"{wo}: Zutat muss [Menge, Einheit, Name, Notiz…] sein: {z!r}"); return None
+    menge, einheit, name, *rest = z
+    opts = rest.pop() if rest and isinstance(rest[-1], dict) else {}
+    if menge is not None and not isinstance(menge, (int, float)):
+        fehler.append(f"{wo}: Menge keine Zahl: {z!r}")
+    return {"menge": menge, "einheit": einheit or "", "name": str(name), "notizen": [str(x) for x in rest],
+            "mehl": bool(opts.get("mehl"))}
+
+def schritt(s, wo):
+    if isinstance(s, str):
+        return {"text": s}
+    if not isinstance(s, dict) or "text" not in s:
+        fehler.append(f"{wo}: Schritt braucht text: {s!r}"); return None
+    erlaubt = {"text", "kurz", "dauer", "ruhe", "parallel"}
+    if set(s) - erlaubt:
+        fehler.append(f"{wo}: unbekannte Felder {set(s) - erlaubt}")
+    if "dauer" in s and not isinstance(s["dauer"], (int, float)):
+        fehler.append(f"{wo}: dauer in Minuten angeben")
+    return {k: s[k] for k in erlaubt if k in s}
+
+def zeit_text(m):
+    if m < 60: return f"{m} Min."
+    q = round(m / 15)           # Viertelstunden
+    h, r = divmod(q, 4)
+    return f"{h}{['', '¼', '½', '¾'][r]} Std."
+
+def rezept(p):
+    wo = str(p.relative_to(ROOT))
+    d = yaml.safe_load(p.read_text())
+    erlaubt = {"name", "untertitel", "menge", "teig", "zeit", "zutaten", "schritte", "notiz", "hinweis", "quelle"}
+    if set(d) - erlaubt: fehler.append(f"{wo}: unbekannte Felder {set(d) - erlaubt}")
+    for k in ("name", "menge", "zutaten"):
+        if k not in d: fehler.append(f"{wo}: Feld {k} fehlt"); return None
+    m = d["menge"]
+    if not isinstance(m, dict) or not isinstance(m.get("zahl"), (int, float)) or not m.get("einheit"):
+        fehler.append(f"{wo}: menge braucht zahl und einheit"); return None
+    zut = [x for i, z in enumerate(d["zutaten"]) if (x := zutat(z, f"{wo} Zutat {i+1}"))]
+    sch = [x for i, s in enumerate(d.get("schritte") or []) if (x := schritt(s, f"{wo} Schritt {i+1}"))]
+    teig = bool(d.get("teig"))
+    mehl = sum(z["menge"] or 0 for z in zut if z.get("mehl"))
+    if teig and not mehl: fehler.append(f"{wo}: teig: true, aber keine Zutat mit {{mehl: true}}")
+    plan = any(s.get("dauer") for s in sch) and teig
+    if plan and not all(s.get("dauer") for s in sch):
+        fehler.append(f"{wo}: Für den Zeitplan braucht jeder Schritt eine dauer")
+    zeit = d.get("zeit") or sum(s.get("dauer", 0) for s in sch if not s.get("parallel"))
+    if not zeit: fehler.append(f"{wo}: zeit fehlt (Minuten) und lässt sich nicht aus den Schritten berechnen")
+    kat = p.parent.name
+    if kat not in KATEGORIEN: fehler.append(f"{wo}: unbekannte Kategorie {kat} (erlaubt: {', '.join(KATEGORIEN)})")
+    return {"id": p.stem, "kategorie": KATEGORIEN.get(kat, kat), "name": d["name"], "untertitel": d.get("untertitel", ""),
+            "menge": {"zahl": m["zahl"], "einheit": m["einheit"], "mehrzahl": m.get("mehrzahl", m["einheit"]),
+                      "schritt": m.get("schritt", 1), "geschaetzt": bool(m.get("geschaetzt"))},
+            "teig": teig, "mehlBasis": mehl, "plan": plan, "zeit": zeit, "zeitText": zeit_text(zeit),
+            "zutaten": zut, "schritte": sch, "notiz": d.get("notiz", ""), "hinweis": d.get("hinweis", ""), "quelle": d.get("quelle", "")}
+
+def inspiration():
+    p = ROOT / "inspiration.yaml"
+    if not p.exists(): return []
+    out = []
+    for x in yaml.safe_load(p.read_text()) or []:
+        name, _, link = str(x).partition("|")
+        out.append({"name": name.strip(), **({"link": link.strip()} if link.strip() else {})})
+    return out
+
+def main():
+    dateien = sorted((ROOT / "rezepte").glob("*/*.yaml"))
+    rez = [r for p in dateien if (r := rezept(p))]
+    ids = [r["id"] for r in rez]
+    for i in {x for x in ids if ids.count(x) > 1}: fehler.append(f"Dateiname doppelt: {i}")
+    if fehler:
+        print("Fehler:\n  " + "\n  ".join(fehler)); sys.exit(1)
+    rez.sort(key=lambda r: (list(KATEGORIEN.values()).index(r["kategorie"]), r["name"].lower()))
+    data = {"kategorien": [k for k in KATEGORIEN.values() if any(r["kategorie"] == k for r in rez)],
+            "rezepte": rez, "inspiration": inspiration()}
+    print(f"ok: {len(rez)} Rezepte, {len(data['inspiration'])} Ideen")
+    if "--check" in sys.argv: return
+    dist = ROOT / "dist"
+    tmp = ROOT / ".dist-neu"
+    shutil.rmtree(tmp, ignore_errors=True)
+    shutil.copytree(ROOT / "app", tmp)
+    (tmp / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    old = ROOT / ".dist-alt"
+    shutil.rmtree(old, ignore_errors=True)
+    if dist.exists(): dist.rename(old)
+    tmp.rename(dist)
+    shutil.rmtree(old, ignore_errors=True)
+
+if __name__ == "__main__":
+    main()

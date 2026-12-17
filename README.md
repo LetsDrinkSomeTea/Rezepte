@@ -4,7 +4,7 @@ Rezeptsammlung mit kleiner Web-App: Portionsrechner, Teigrechner mit Bäckerproz
 Kalender-Export (.ics), Suche (auch nach Zutaten), Inspirationsliste. Die Rezepte erfasst der Agent aus Screenshots,
 Texten und Links. Amerikanische Rezepte rechnet er dabei ins Deutsche um.
 
-- App: https://agent.faigle.dev/app/rezepte/ (Werkbank, nur im Heimnetz/VPN)
+- Seite: https://letsdrinksometea.github.io/Rezepte/ (GitHub Pages, öffentlich)
 - Konzept und Entscheidungen: [`idee/BRIEF.md`](idee/BRIEF.md), [`idee/DECISIONS.md`](idee/DECISIONS.md)
 
 ## Aufbau
@@ -14,13 +14,13 @@ rezepte/<kategorie>/<id>.yaml   ein Rezept je Datei; Ordner = Kategorie (brot, s
 inspiration.yaml                Gerichte ohne Rezept („Name“ oder „Name | Link“)
 app/                            statische App (index.html, app.js, style.css, Schriften)
 build.py                        prüft alle YAML-Dateien und baut dist/ (App + data.json)
-compose.yml, nginx.conf         nginx liefert dist/ auf 127.0.0.1:8095 aus
+.github/workflows/pages.yml     baut bei jedem Push auf main und veröffentlicht auf GitHub Pages
 ```
 
 ```sh
 ./build.py --check     # nur prüfen
-./build.py             # dist/ neu bauen (atomar), die laufende App zeigt sofort den neuen Stand
-docker compose up -d   # Webserver
+./build.py             # dist/ neu bauen
+cd dist && python3 -m http.server 8096   # lokal ansehen
 ```
 
 ## Rezeptformat

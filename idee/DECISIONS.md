@@ -78,3 +78,13 @@
 - Alles passt, außer „Bildschirm bleibt an“ (Klärung offen)
 - Versionsangabe kurz: **„v4“ statt „Versuch 4“**
 - **Start-Rezepte: Waffeln, Kaiserschmarrn, Sarme, Ciabatta** (nicht alle 12 Beispiele)
+
+## D20 – „Bildschirm bleibt an“ + Go (2026-12-17)
+- Funktion bleibt, nur dezenter: **Augen-Symbol oben rechts** neben „‹ Rezepte“ statt Checkbox
+- **Go**: ~/work/rezepte, Repo LetsDrinkSomeTea/Rezepte (privat, vom User angelegt), Werkbank-App /app/rezepte/ (:8095)
+- Zeitplan-Vorschlag: heute 18 Uhr, sonst morgen 18 Uhr
+
+## D21 – Hosting + Dunkelmodus (revidiert D8) (2026-12-17)
+- Nicht als Werkbank-App, sondern eigene Seite. Optionen: VPS mit Passwort / GitHub Pages öffentlich
+- Empfehlung: VPS (privat). **Wahl: GitHub Pages, öffentlich** (Action baut bei Push auf main)
+- Dunkelmodus „nicht stimmig“ → **warmes Anthrazit** (Grund #201F1D, Schrift #ECE6DA, Randlinie #B9776A)

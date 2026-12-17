@@ -59,7 +59,7 @@ body { margin: 0; }
 .m::before { content: ""; position: absolute; left: var(--rand); top: 0; bottom: 0; width: 1px; background: var(--red); }
 .zt { width: 100%; border-collapse: collapse; }
 .zt td { padding: 3px 0; vertical-align: baseline; }
-.zt td.a { width: var(--rand); padding-right: 12px; text-align: right; font-variant-numeric: lining-nums tabular-nums; font-weight: 600; white-space: nowrap; }
+.zt td.a { box-sizing: border-box; width: var(--rand); padding-right: 12px; text-align: right; font-variant-numeric: lining-nums tabular-nums; font-weight: 600; white-space: nowrap; }
 .zt td.n { padding-left: 12px; }
 .zt em, .plan em { color: var(--mute); font-size: 15px; }
 .zt tr.g td.n { font-style: italic; color: var(--mute); padding-top: 12px; font-size: 15.5px; }

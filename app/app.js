@@ -40,6 +40,7 @@ function dauer(m) {
   const h = Math.floor(m / 60), r = m % 60;
   return r ? `${h} Std. ${r} Min.` : (h === 1 ? '1 Std.' : h + ' Std.');
 }
+const prozent = v => (v < 1 ? v.toLocaleString('de-DE', { maximumFractionDigits: 1 }) : Math.round(v)) + ' %';
 const kurzzeit = m => m < 60 ? m + ' Min.' : bruch(m / 60) + ' Std.';
 const hm = d => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 const tag = d => d.toLocaleDateString('de-DE', { weekday: 'short' });
@@ -84,8 +85,8 @@ function rezept(r) {
   const zeilen = r.zutaten.map(z => {
     if (z.gruppe) return `<tr class="g"><td class="a"></td><td class="n">${esc(z.gruppe)}</td></tr>`;
     const extra = [...z.notizen];
-    if (r.teig && z.menge != null && z.einheit === 'g') extra.unshift(Math.round(z.menge / r.mehlBasis * 100) + ' %');
-    if (/frischhefe/i.test(z.name) && z.einheit === 'g') extra.push(bruch(z.menge * f / 42) + ' Würfel');
+    if (r.teig && z.menge != null && z.einheit === 'g') extra.unshift(prozent(z.menge / r.mehlBasis * 100));
+    if (/frischhefe/i.test(z.name) && z.einheit === 'g' && z.menge * f >= 5) extra.push(bruch(z.menge * f / 42) + ' Würfel');
     return `<tr><td class="a">${esc(menge(z.menge == null ? null : z.menge * f, z.einheit))}</td><td class="n">${esc(z.name)}${extra.length ? ` <em>${esc(extra.join(', '))}</em>` : ''}</td></tr>`;
   }).join('');
 

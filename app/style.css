@@ -5,12 +5,16 @@
   max-width: 560px; margin: 0 auto; padding: 22px 20px 48px;
   background: var(--paper); color: var(--ink);
   font: 17px/1.55 'Newsreader', Georgia, serif;
-  min-height: calc(100vh - 48px);
+  min-height: 100vh;
 }
+html { background: #EEF0ED; }
+body { margin: 0; }
 @media (prefers-color-scheme: dark) {
-  .kladde { --ink: #DCE6E0; --mute: #8E9C95; --rule: #2F3A35; --red: #9C5A50; --paper: #18201C; --soft: #222C27; }
+  /* Warmes Anthrazit: Kladde bei Lampenlicht */
+  html { background: #161514; }
+  .kladde { --ink: #ECE6DA; --mute: #A39D92; --rule: #34312D; --red: #B9776A; --paper: #201F1D; --soft: #2A2825; }
 }
-@media (min-width: 640px) { .kladde { margin-top: 18px; border-radius: 18px; min-height: 0; } }
+@media (min-width: 640px) { .kladde { margin: 24px auto; border-radius: 18px; min-height: 0; } }
 .kladde a { color: inherit; }
 .kladde button { font: inherit; color: inherit; cursor: pointer; }
 .kladde :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }

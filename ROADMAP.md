@@ -2,7 +2,7 @@
 title: Rezepte
 desc: Rezeptsammlung mit Portions-/Teigrechner, Zeitplan und Kalender-Export
 links:
-  App: https://agent.faigle.dev/app/rezepte/
+  Seite: https://letsdrinksometea.github.io/Rezepte/
   Bildschirme: C35
 ---
 
@@ -11,8 +11,10 @@ links:
 - [x] YAML-Format, build.py mit Prüfung
 - [x] App: Übersicht, Suche, Rezept mit Rechner, Teig mit Bäckerprozenten und Zeitplan, .ics, Inspiration, Dunkelmodus
 - [x] Start-Rezepte: Ciabatta, Kaiserschmarrn, Waffeln, Sarme
-- [~] Repo LetsDrinkSomeTea/Rezepte: Rezepte auf main, App per PR
-- [ ] Offene Fragen zu Sarme (Knoblauch, Schweinebauch) klären
+- [x] Repo LetsDrinkSomeTea/Rezepte: Rezepte auf main, App per PR
+- [x] Offene Fragen zu Sarme geklärt
+- [x] Eigene Seite statt Werkbank-App, Dunkelmodus warmes Anthrazit
+- [~] GitHub Pages aktivieren (User: Settings → Pages → Source „GitHub Actions“)
 
 ## Danach
 - [ ] Rezepte aus Screenshots, Reels und Links erfassen (laufend)

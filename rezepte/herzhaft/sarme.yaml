@@ -6,9 +6,9 @@ zutaten:
   - [1, "", Sauerkrautkopf, sauer eingelegt]
   - [1000, g, Hackfleisch, gemischt]
   - [125, g, Graupen]
-  - [1, "", Knoblauch]
+  - [1, "", Knoblauch, ganze Knolle]
   - [null, "", "Salz, Pfeffer, Paprika edelsüß, etwas Chili"]
-  - [null, "", Schweinebauch, in 1 cm Scheiben]
+  - [300, g, Schweinebauch, in 1 cm Scheiben]
 schritte:
   - Krautblätter einzeln ablösen, dicke Strünke flach schneiden.
   - Graupen kochen, mit Hack und Knoblauch mischen, würzen.

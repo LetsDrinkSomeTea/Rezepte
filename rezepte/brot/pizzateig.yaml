@@ -1,0 +1,18 @@
+name: Pizzateig
+untertitel: Direktteig, 280 g je Pizza
+menge: {zahl: 6, einheit: Pizza, mehrzahl: Pizzen, schritt: 1}
+teig: true
+zutaten:
+  - [1000, g, Tipo 00, "über 12 % Eiweiß, z. B. Caputo Cuoco", {mehl: true}]
+  - [630, g, Wasser, kalt]
+  - [1, g, Frischhefe]
+  - [30, g, Salz]
+schritte:
+  - {text: "Kneten, Teig höchstens 24 °C warm", kurz: Kneten, dauer: 15}
+  - {text: Abgedeckt ruhen lassen, dauer: 15, ruhe: true}
+  - {text: Einmal dehnen und falten, dauer: 2}
+  - {text: "Stockgare bei ca. 18 °C in geschlossener Box", kurz: "Stockgare, 18 °C", dauer: 1080, ruhe: true}
+  - {text: Teiglinge à 280 g formen, dauer: 10}
+  - {text: "Stückgare bei 18 °C", kurz: "Stückgare, 18 °C", dauer: 360, ruhe: true}
+notiz: "„Fertig“ heißt backbereit; Ofen rechtzeitig vorheizen."
+quelle: Instagram-Reel

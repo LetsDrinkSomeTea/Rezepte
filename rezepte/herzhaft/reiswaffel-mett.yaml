@@ -1,0 +1,17 @@
+name: Zwiebel-Reiswaffel-Mett
+untertitel: vegan, aufs Brötchen
+zeit: 135
+menge: {zahl: 300, einheit: g Mett, schritt: 100}
+zutaten:
+  - [50, g, Reiswaffeln]
+  - [150, ml, Wasser, heiß]
+  - [30, g, Tomatenmark]
+  - [1, "", Zwiebel, rot, ca. 70 g geschält]
+  - [null, "", "Salz, Pfeffer, Chili oder Paprika, Kümmel gemahlen, Koriander, Knoblauch, nach Wunsch getrocknete Petersilie"]
+schritte:
+  - Reiswaffeln fein zerbröseln, mit heißem Wasser übergießen und kurz ziehen lassen.
+  - Zwiebel fein hacken, mit Tomatenmark unterrühren, kräftig würzen.
+  - {text: "Abkühlen lassen, im Kühlschrank durchziehen lassen, gern über Nacht", dauer: 120, ruhe: true}
+  - Nochmals abschmecken.
+notiz: Pro 100 g ca. 80 kcal, 0,5 g Fett.
+quelle: "Reel @nini.poweredbyplants"

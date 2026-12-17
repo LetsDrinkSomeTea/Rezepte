@@ -1,0 +1,29 @@
+name: Chili-Sesam-Scherennudeln
+untertitel: Nudeln mit der Schere ins Wasser geschnitten
+zeit: 40
+menge: {zahl: 3, einheit: Portion, mehrzahl: Portionen, geschaetzt: true}
+zutaten:
+  - gruppe: Teig
+  - [400, g, Hartweizengrieß, fein, oder Mehl 550 / Dinkel 630]
+  - [200, g, Wasser]
+  - [1, TL, Sojasoße]
+  - gruppe: Soße
+  - [1, EL, Sesamöl]
+  - [1, "", Chili]
+  - [2, "", Knoblauchzehen, bis 3]
+  - [1, "", Stück Ingwer, klein]
+  - [1, TL, Sesam]
+  - [1, TL, Chiliflocken]
+  - [1, EL, Butter, vegan]
+  - [3, EL, Sojasoße]
+  - [1, EL, Petersilie, TK]
+  - [1, EL, Schnittlauch, TK]
+  - [null, "", "Salz, Pfeffer"]
+schritte:
+  - Grieß, Wasser und Sojasoße glatt verkneten, in Folie wickeln.
+  - {text: "Ruhen lassen (Zeit im Original nicht angegeben, geschätzt)", dauer: 15, ruhe: true}
+  - Knoblauch, Ingwer und Chili fein hacken.
+  - Teig mit geölter Schere direkt ins kochende Salzwasser schneiden, 5–10 Min. kochen, bis die Nudeln aufsteigen und schäumen, abgießen.
+  - Sesamöl erhitzen, Knoblauch, Ingwer, Chili, Chiliflocken und Sesam kurz anschwitzen. Butter darin schmelzen, Sojasoße und Kräuter einrühren.
+  - Nudeln unterheben, einige Minuten anbraten, bis sie die Soße aufgenommen haben, abschmecken.
+quelle: Instagram-Reel

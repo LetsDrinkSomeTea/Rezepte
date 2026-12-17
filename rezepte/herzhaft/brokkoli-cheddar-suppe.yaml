@@ -1,0 +1,27 @@
+name: Brokkoli-Cheddar-Suppe
+untertitel: großer Topf
+zeit: 45
+menge: {zahl: 6, einheit: Portion, mehrzahl: Portionen}
+zutaten:
+  - [55, g, Butter, ungesalzen]
+  - [1, "", Zwiebel, mittelgroß, gewürfelt]
+  - [2, "", Knoblauchzehen, bis 3, gehackt]
+  - [0.5, TL, Paprikapulver, geräuchert]
+  - [0.5, TL, Knoblauchpulver]
+  - [1, Prise, Cayennepfeffer]
+  - [30, g, Weizenmehl 405]
+  - [480, ml, Hühner- oder Gemüsebrühe]
+  - [240, ml, Milch]
+  - [240, ml, Sahne]
+  - [270, g, Brokkoli, Röschen und zarte Stiele, mundgerecht]
+  - [2, "", Karotten, mittelgroß, geraspelt]
+  - [225, g, Cheddar, kräftig, gerieben]
+  - [null, "", "Salz, Pfeffer"]
+schritte:
+  - Zwiebel in Butter bei mittlerer Hitze 5–7 Min. glasig dünsten, Knoblauch und Gewürze 30 Sek. mitrösten.
+  - Mehl 1–2 Min. unter Rühren anschwitzen, bis es hell goldgelb ist.
+  - Brühe, Milch und Sahne einrühren und aufkochen, Hitze reduzieren, Brokkoli und Karotten dazu.
+  - {text: "Halb zugedeckt köcheln, bis das Gemüse weich ist", dauer: 20, ruhe: true}
+  - Vom Herd nehmen, Käse portionsweise einrühren, abschmecken.
+notiz: "Umgerechnet aus US-Cups (Milch + Sahne statt half-and-half). Dazu Krustenbrot."
+quelle: https://emilyeatsthings.com

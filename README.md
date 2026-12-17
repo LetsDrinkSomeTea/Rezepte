@@ -4,7 +4,7 @@ Rezeptsammlung mit kleiner Web-App: Portionsrechner, Teigrechner mit Bäckerproz
 Kalender-Export (.ics), Suche (auch nach Zutaten), Inspirationsliste. Die Rezepte erfasst der Agent aus Screenshots,
 Texten und Links. Amerikanische Rezepte rechnet er dabei ins Deutsche um.
 
-- Seite: https://letsdrinksometea.github.io/Rezepte/ (GitHub Pages, öffentlich)
+- Seite: https://pages.faigle.dev/Rezepte/ (GitHub Pages, öffentlich)
 - Konzept und Entscheidungen: [`idee/BRIEF.md`](idee/BRIEF.md), [`idee/DECISIONS.md`](idee/DECISIONS.md)
 
 ## Aufbau

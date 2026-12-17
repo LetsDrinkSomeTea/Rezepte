@@ -1,0 +1,17 @@
+name: Sarme
+untertitel: Krautwickel, großer Topf
+zeit: 240
+menge: {zahl: 6, einheit: Portion, mehrzahl: Portionen, geschaetzt: true}
+zutaten:
+  - [1, "", Sauerkrautkopf, sauer eingelegt]
+  - [1000, g, Hackfleisch, gemischt]
+  - [125, g, Graupen]
+  - [1, "", Knoblauch]
+  - [null, "", "Salz, Pfeffer, Paprika edelsüß, etwas Chili"]
+  - [null, "", Schweinebauch, in 1 cm Scheiben]
+schritte:
+  - Krautblätter einzeln ablösen, dicke Strünke flach schneiden.
+  - Graupen kochen, mit Hack und Knoblauch mischen, würzen.
+  - Topf mit übrigen Blättern auslegen. Füllung in die Blätter wickeln und den Topf damit füllen.
+  - Mit Wasser auffüllen, Schweinebauch obenauf legen.
+  - {text: "Aufkochen, dann bei niedriger Hitze köcheln", dauer: 180, ruhe: true}

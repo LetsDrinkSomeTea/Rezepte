@@ -1,0 +1,18 @@
+name: Kaiserschmarrn
+untertitel: Pfanne
+zeit: 45
+menge: {zahl: 4, einheit: Portion, mehrzahl: Portionen, geschaetzt: true}
+zutaten:
+  - [6, "", Eier]
+  - [1, Pck., Vanillezucker]
+  - [250, g, Mehl]
+  - [500, ml, Milch]
+  - [50, g, Butter, zerlassen]
+  - [1, EL, Zucker, gehäuft, plus 2 TL zum Karamellisieren]
+  - [null, "", "Salz, Butter für die Pfanne, Puderzucker"]
+schritte:
+  - Eier trennen. Eigelb mit Vanillezucker, einer Prise Salz und dem Zucker schaumig schlagen.
+  - Mehl und Milch abwechselnd einrühren, dann die zerlassene Butter.
+  - {text: "Ruhen lassen, danach nochmals durchschlagen", dauer: 30, ruhe: true}
+  - Eiweiß steif schlagen und gründlich unterheben.
+  - Etwa 1 cm hoch in die Pfanne mit Butter, goldgelb anbacken, vierteln, wenden, in Stücke teilen, mit 2 TL Zucker karamellisieren.

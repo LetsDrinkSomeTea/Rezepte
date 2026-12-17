@@ -1,0 +1,23 @@
+name: Ciabatta
+untertitel: 80 % Wasser, v4
+menge: {zahl: 1, einheit: Brot, mehrzahl: Brote, schritt: 0.5}
+teig: true            # Bäckerprozente (Basis: Zutaten mit mehl: true), Rechnen nach Mehl, Zeitplan
+zutaten:
+  - [290, g, Mehl 550, {mehl: true}]
+  - [210, g, Mehl 1050, {mehl: true}]
+  - [400, g, Wasser]
+  - [21, g, Frischhefe]
+  - [1, TL, Zucker, gehäuft]
+  - [0.67, TL, Salz]
+  - [4, EL, Rapsöl]
+  - [1, TL, Oregano, gehäuft]
+schritte:
+  - {text: "Mehl, Wasser, Zucker und Hefe kneten", kurz: Kneten, dauer: 10}
+  - {text: Gehen lassen, dauer: 90, ruhe: true}
+  - {text: "Salz, Öl und Oregano einkneten", dauer: 10}
+  - {text: Gehen lassen, dauer: 60, ruhe: true}
+  - {text: "Mehrfach falten, zu einem Brot formen, mit Mehl bestäuben", kurz: Falten und formen, dauer: 5}
+  - {text: Gehen lassen, dauer: 30, ruhe: true}
+  - {text: "Ofen auf 220 °C vorheizen", kurz: Ofen vorheizen, dauer: 30, parallel: true}
+  - {text: "Backen bei 220 °C", kurz: "Backen, 220 °C", dauer: 25}
+notiz: "Bisher bester Stand (8/10). v3 mit 350 ml Wasser und 2 Broten: 7/10."

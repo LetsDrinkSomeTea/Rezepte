@@ -1,0 +1,17 @@
+name: Waffeln
+untertitel: Waffeleisen
+zeit: 30
+menge: {zahl: 8, einheit: Waffel, mehrzahl: Waffeln, geschaetzt: true}
+zutaten:
+  - [125, g, Margarine]
+  - [100, g, Zucker]
+  - [1, Pck., Vanillezucker]
+  - [1, Prise, Salz]
+  - [3, "", Eier]
+  - [250, g, Mehl]
+  - [1, TL, Backpulver]
+  - [250, ml, Milch]
+schritte:
+  - Margarine, Zucker, Vanillezucker, Salz und Eier verrühren.
+  - Mehl mit Backpulver mischen.
+  - Abwechselnd die Hälfte des Mehls, die Hälfte der Milch, den Rest Mehl und den Rest Milch einrühren.

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | entwurf |
+| Status | go → ~/work/rezepte |
 | Modus | schnell |
 | Phase | 3 Anforderungen (Bildschirme C35, bereit für Go) |
 | Angelegt / zuletzt | 2026-12-17 / 2026-12-17 |

@@ -78,3 +78,8 @@
 - Alles passt, außer „Bildschirm bleibt an“ (Klärung offen)
 - Versionsangabe kurz: **„v4“ statt „Versuch 4“**
 - **Start-Rezepte: Waffeln, Kaiserschmarrn, Sarme, Ciabatta** (nicht alle 12 Beispiele)
+
+## D20 – „Bildschirm bleibt an“ + Go (2026-12-17)
+- Funktion bleibt, nur dezenter: **Augen-Symbol oben rechts** neben „‹ Rezepte“ statt Checkbox
+- **Go**: ~/work/rezepte, Repo LetsDrinkSomeTea/Rezepte (privat, vom User angelegt), Werkbank-App /app/rezepte/ (:8095)
+- Zeitplan-Vorschlag: heute 18 Uhr, sonst morgen 18 Uhr

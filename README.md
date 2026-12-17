@@ -10,7 +10,7 @@ Texten und Links. Amerikanische Rezepte rechnet er dabei ins Deutsche um.
 ## Aufbau
 
 ```
-rezepte/<kategorie>/<id>.yaml   ein Rezept je Datei; Ordner = Kategorie (brot, suess, herzhaft, bar)
+rezepte/<kategorie>/<id>.yaml   ein Rezept je Datei; Ordner = Kategorie (brot, teig, suess, herzhaft, bar)
 inspiration.yaml                Gerichte ohne Rezept („Name“ oder „Name | Link“)
 app/                            statische App (index.html, app.js, style.css, Schriften)
 build.py                        prüft alle YAML-Dateien und baut dist/ (App + data.json)

@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent
-KATEGORIEN = {"brot": "Brot", "suess": "Süß", "herzhaft": "Herzhaft", "bar": "Bar"}  # Reihenfolge = Anzeige
+KATEGORIEN = {"brot": "Brot", "teig": "Teige", "suess": "Süß", "herzhaft": "Herzhaft", "bar": "Bar"}  # Reihenfolge = Anzeige
 fehler = []
 
 def zutat(z, wo):

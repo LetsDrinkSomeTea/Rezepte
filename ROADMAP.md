@@ -2,7 +2,7 @@
 title: Rezepte
 desc: Rezeptsammlung mit Portions-/Teigrechner, Zeitplan und Kalender-Export
 links:
-  Seite: https://letsdrinksometea.github.io/Rezepte/
+  Seite: https://pages.faigle.dev/Rezepte/
   Bildschirme: C35
 ---
 
@@ -14,7 +14,7 @@ links:
 - [x] Repo LetsDrinkSomeTea/Rezepte: Rezepte auf main, App per PR
 - [x] Offene Fragen zu Sarme geklärt
 - [x] Eigene Seite statt Werkbank-App, Dunkelmodus warmes Anthrazit
-- [~] GitHub Pages aktivieren (User: Settings → Pages → Source „GitHub Actions“)
+- [x] GitHub Pages aktiv: https://pages.faigle.dev/Rezepte/
 
 ## Danach
 - [ ] Rezepte aus Screenshots, Reels und Links erfassen (laufend)

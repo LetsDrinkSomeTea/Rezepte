@@ -1,0 +1,27 @@
+name: Reiskocher – Reis & Getreide
+untertitel: Wassermenge und Modus
+menge: {zahl: 1, einheit: Becher, mehrzahl: Becher, schritt: 1}
+zeit: 45
+zutaten:
+  - gruppe: Weißer Reis – WHITE
+  - [1, Becher, Weißer Reis]
+  - [1.25, Becher, Wasser]
+  - gruppe: Vollkornreis – BROWN
+  - [1, Becher, Vollkornreis]
+  - [1.75, Becher, Wasser]
+  - gruppe: Sushi- oder Klebreis – SUSHI
+  - [1, Becher, Sushi- oder Klebreis]
+  - [1.25, Becher, Wasser]
+  - gruppe: Quinoa – QUINOA/STANDARD
+  - [1, Becher, Quinoa]
+  - [2, Becher, Wasser]
+  - gruppe: Bulgur – GRAIN/STANDARD
+  - [1, Becher, Bulgur]
+  - [1.5, Becher, Wasser]
+  - gruppe: Getreide – GRAIN/STANDARD
+  - [1, Becher, "Getreide (z. B. Dinkel, Gerste)"]
+  - [2, Becher, Wasser]
+schritte:
+  - Getreide und Wasser in den Topf, Modus wählen (steht hinter der Sorte), starten
+notiz: "Becher = Messbecher des Reiskochers. Zeit grob für weißen Reis, Vollkorn dauert länger."
+quelle: Beilage zum Reiskocher

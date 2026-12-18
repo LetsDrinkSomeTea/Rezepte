@@ -1,0 +1,28 @@
+name: Schokobrötchen vom Blech
+untertitel: Hefeteig, 24 Stück à 86 g
+menge: {zahl: 24, einheit: Brötchen, mehrzahl: Brötchen, schritt: 6}
+teig: true
+zutaten:
+  - [1000, g, Weizenmehl 550, {mehl: true}]
+  - [375, g, Milch, kalt]
+  - [3, "", Eier (M)]
+  - [120, g, Zucker]
+  - [10, g, Salz]
+  - [100, g, Butter, weich]
+  - [40, g, Frischhefe]
+  - [280, g, Schokodrops]
+  - gruppe: Zum Bestreichen
+  - [1, "", Eigelb]
+  - [1, EL, Milch]
+  - [null, "", "Flüssige Butter (optional, nach dem Backen)"]
+schritte:
+  - {text: "Alle Zutaten außer Schokodrops glatt verkneten", kurz: Kneten, dauer: 10}
+  - {text: "Abgedeckt gehen lassen, bis sich der Teig verdoppelt hat (1,5–2 h)", kurz: Stockgare, dauer: 105, ruhe: true}
+  - {text: "Schokodrops von Hand einarbeiten", dauer: 5}
+  - {text: "In 24 Stücke à 86 g teilen, rund schleifen, dicht an dicht aufs Blech setzen (4 × 6)", kurz: Teilen und formen, dauer: 15}
+  - {text: "Abgedeckt gehen lassen, bis sie aneinanderstoßen (30–60 Min.)", kurz: Stückgare, dauer: 45, ruhe: true}
+  - {text: "Ofen auf 180 °C Ober-/Unterhitze vorheizen", kurz: Ofen vorheizen, dauer: 20, parallel: true}
+  - {text: "Mit Eigelb-Milch bestreichen", kurz: Bestreichen, dauer: 3}
+  - {text: "Goldbraun backen bei 180 °C O/U (25–30 Min.), optional sofort mit flüssiger Butter bestreichen", kurz: "Backen, 180 °C", dauer: 28}
+notiz: "Ohne Eier laut Autor auch gut, mit Eiern deutlich fluffiger."
+quelle: "Reel @baehrlybaked"

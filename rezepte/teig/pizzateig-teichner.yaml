@@ -1,0 +1,23 @@
+name: Pizzateig nach Teichner
+untertitel: Handrührgerät, 18 h Raumtemperatur
+menge: {zahl: 3, einheit: Pizza, mehrzahl: Pizzen, schritt: 1}
+teig: true
+zutaten:
+  - [500, g, Tipo 00, {mehl: true}]
+  - [325, g, Wasser, kalt]
+  - [0.5, g, Frischhefe, etwa kichererbsengroß]
+  - [15, g, Meersalz, fein]
+  - [null, "", "Semola, Öl für die Schüssel"]
+  - gruppe: Belag
+  - [null, "", "San-Marzano-Tomaten, Fior di Latte, Parmesan, Basilikum"]
+schritte:
+  - {text: "Hefe im kalten Wasser lösen, Mehl nach und nach einarbeiten, Salz zugeben, 5 Min. kneten (Handrührgerät mit Knethaken)", kurz: Kneten, dauer: 10}
+  - {text: "Dehnen und falten, rund schleifen", dauer: 5}
+  - {text: "Stockgare in leicht geölter, luftdicht verschlossener Schüssel bei Raumtemperatur", kurz: "Stockgare, RT", dauer: 1080, ruhe: true}
+  - {text: "Teig stürzen, dritteln (je ca. 280 g), dehnen, falten, rund schleifen", kurz: Teiglinge formen, dauer: 10}
+  - {text: "Stückgare luftdicht abgedeckt", kurz: Stückgare, dauer: 300, ruhe: true}
+  - {text: "Pizzaofen bzw. Backofen auf Maximum vorheizen", kurz: Ofen vorheizen, dauer: 45, parallel: true}
+  - {text: "Teigling auf Semola ausziehen, Luft in den Rand drücken, belegen", kurz: Ausziehen und belegen, dauer: 5}
+  - {text: "Ca. 90 s im Pizzaofen, sonst bei maximaler Hitze im Haushaltsofen backen", kurz: Backen, dauer: 2}
+notiz: "65 % Hydration, 3 % Salz. Stückgare 4–6 h, hier 5 h angesetzt."
+quelle: Instagram @teichners_pizza_palace

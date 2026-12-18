@@ -8,7 +8,7 @@ const ICON = {
   wach: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="kern" cx="12" cy="12" r="3"/></svg>',
 };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-let DATA = { rezepte: [], kategorien: [], inspiration: [] };
+let DATA = { rezepte: [], kategorien: [], spickzettel: [], inspiration: [] };
 const state = { q: '', kat: '', faktor: {}, ziel: {} };
 
 // ---------- Zahlen
@@ -70,7 +70,7 @@ function uebersicht() {
   s.oninput = () => { state.q = s.value; const pos = s.selectionStart; uebersicht(); const n = $app.querySelector('.search'); n.focus(); n.setSelectionRange(pos, pos); };
   $app.querySelectorAll('.cats button').forEach(b => b.onclick = () => { state.kat = b.dataset.kat; uebersicht(); });
 }
-const navi = aktiv => `<nav class="nav"><a href="#/" ${aktiv === 'r' ? 'aria-current="page"' : ''}>Rezepte</a><a href="#/inspiration" ${aktiv === 'i' ? 'aria-current="page"' : ''}>Inspiration</a></nav>`;
+const navi = aktiv => `<nav class="nav"><a href="#/" ${aktiv === 'r' ? 'aria-current="page"' : ''}>Rezepte</a><a href="#/spickzettel" ${aktiv === 's' ? 'aria-current="page"' : ''}>Spickzettel</a><a href="#/inspiration" ${aktiv === 'i' ? 'aria-current="page"' : ''}>Inspiration</a></nav>`;
 
 // ---------- Rezept
 function rezept(r) {
@@ -185,6 +185,22 @@ document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState === 'visible' && wake.wanted && !wake.lock) await wake.toggle();
 });
 
+// ---------- Spickzettel: Nachschlagetabellen (Verhältnisse, Garzeiten), ohne Zeitplan und Portionen
+function spickListe() {
+  const l = DATA.spickzettel || [];
+  $app.innerHTML = navi('s') + (l.length ? `<ul class="list">${l.map(s =>
+    `<li><a href="#/s/${s.id}"><b>${esc(s.name)}</b><small>${esc(s.untertitel)}</small></a></li>`).join('')}</ul>`
+    : '<p class="leer">Noch keine Spickzettel. Schick mir eine Tabelle.</p>');
+}
+function spickzettel(s) {
+  $app.innerHTML = `<div class="top"><a class="back" href="#/spickzettel">‹ Spickzettel</a></div>
+  <div class="label"><div><h1>${esc(s.name)}</h1>${s.untertitel ? `<p>${esc(s.untertitel)}</p>` : ''}</div></div>
+  <table class="spick"><thead><tr>${s.spalten.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead>
+  <tbody>${s.zeilen.map(z => `<tr>${z.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+    + (s.notiz ? `<p class="notiz">${esc(s.notiz)}</p>` : '')
+    + (s.quelle ? `<p class="quelle">Quelle: ${esc(s.quelle)}</p>` : '');
+}
+
 // ---------- Inspiration
 function inspiration(zufall) {
   const l = DATA.inspiration;
@@ -204,8 +220,12 @@ function route() {
     const r = DATA.rezepte.find(x => x.id === decodeURIComponent(h.slice(4)));
     if (r) { document.title = r.name + ' · Rezepte'; rezept(r); window.scrollTo(0, 0); return; }
   }
+  if (h.startsWith('#/s/')) {
+    const s = (DATA.spickzettel || []).find(x => x.id === decodeURIComponent(h.slice(4)));
+    if (s) { document.title = s.name + ' · Spickzettel'; spickzettel(s); window.scrollTo(0, 0); return; }
+  }
   document.title = 'Rezepte';
-  if (h === '#/inspiration') inspiration(); else uebersicht();
+  if (h === '#/inspiration') inspiration(); else if (h === '#/spickzettel') spickListe(); else uebersicht();
 }
 window.addEventListener('hashchange', route);
 

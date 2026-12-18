@@ -1,0 +1,13 @@
+name: Reiskocher
+untertitel: Wasser je Becher Getreide und Modus
+spalten: [Sorte, "Getreide : Wasser", Modus]
+zeilen:
+  - [Weißer Reis, "1 : 1¼", WHITE]
+  - [Vollkornreis, "1 : 1¾", BROWN]
+  - [Sushireis, "1 : 1¼", SUSHI]
+  - [Klebreis, "1 : 1¼", SUSHI]
+  - [Quinoa, "1 : 2", QUINOA / STANDARD]
+  - [Bulgur, "1 : 1½", GRAIN / STANDARD]
+  - [Getreide, "1 : 2", GRAIN / STANDARD]
+notiz: Gemessen mit dem Messbecher des Reiskochers.
+quelle: Beilage zum Reiskocher

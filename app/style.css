@@ -77,6 +77,13 @@ body { margin: 0; }
 .hinweis { background: var(--soft); border-left: 2px solid var(--red); padding: 8px 10px; font-size: 15.5px; margin: 0 0 12px; }
 .notiz, .quelle { color: var(--mute); font-style: italic; font-size: 15px; margin-top: 22px; }
 
+/* Spickzettel */
+.spick { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.spick th { font-weight: 400; font-style: italic; color: var(--mute); font-size: 15.5px; text-align: left; border-bottom: 1px solid var(--red); padding: 4px 8px 4px 0; }
+.spick td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.spick td:first-child { font-weight: 600; }
+.spick td:nth-child(2) { font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+
 /* Inspiration */
 .pick { font: 400 30px/1.2 'Young Serif', Georgia, serif; margin: 0 0 10px; }
 .ideen { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--rule); }

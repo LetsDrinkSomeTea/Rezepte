@@ -1,7 +1,7 @@
 # Rezepte
 
 Rezeptsammlung mit kleiner Web-App: Portionsrechner, Teigrechner mit Bäckerprozenten, Zeitplan für Teige mit
-Kalender-Export (.ics), Suche (auch nach Zutaten), Inspirationsliste. Die Rezepte erfasst der Agent aus Screenshots,
+Kalender-Export (.ics), Suche (auch nach Zutaten), Spickzettel (Nachschlagetabellen), Inspirationsliste. Die Rezepte erfasst der Agent aus Screenshots,
 Texten und Links. Amerikanische Rezepte rechnet er dabei ins Deutsche um.
 
 - Seite: https://pages.faigle.dev/Rezepte/ (GitHub Pages, öffentlich)
@@ -11,6 +11,7 @@ Texten und Links. Amerikanische Rezepte rechnet er dabei ins Deutsche um.
 
 ```
 rezepte/<kategorie>/<id>.yaml   ein Rezept je Datei; Ordner = Kategorie (brot, teig, suess, herzhaft, bar)
+spickzettel/<id>.yaml           Nachschlagetabelle (Verhältnisse, Garzeiten), ohne Portionen/Zeitplan
 inspiration.yaml                Gerichte ohne Rezept („Name“ oder „Name | Link“)
 app/                            statische App (index.html, app.js, style.css, Schriften)
 build.py                        prüft alle YAML-Dateien und baut dist/ (App + data.json)
@@ -49,9 +50,21 @@ quelle: https://…                    # oder Text
 - Zeitplan (nur bei `teig: true`): Jeder Schritt braucht `dauer` (Minuten). `parallel` endet, wenn der nächste Schritt beginnt.
 - Frischhefe in Gramm angeben, die App zeigt die Würfel dazu (1 Würfel = 42 g).
 
+## Spickzettelformat
+
+```yaml
+name: Reiskocher
+untertitel: Wasser je Becher Getreide und Modus
+spalten: [Sorte, "Getreide : Wasser", Modus]   # Text mit Doppelpunkt in Anführungszeichen
+zeilen:
+  - [Weißer Reis, "1 : 1¼", WHITE]               # je Zeile so viele Werte wie spalten
+notiz: …
+quelle: …
+```
+
 ## Erfassen (Agent)
 
-Rezepte landen direkt auf `main`, Änderungen an App/Build per Pull Request. Regeln für Inhalt und Umrechnung
+Rezepte und Spickzettel landen direkt auf `main`, Änderungen an App/Build per Pull Request. Regeln für Inhalt und Umrechnung
 stehen im Skill `rezepte` des Agents.
 
 Schriften: Newsreader und Young Serif (SIL Open Font License), lokal in `app/fonts/`.

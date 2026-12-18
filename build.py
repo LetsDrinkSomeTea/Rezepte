@@ -79,17 +79,36 @@ def inspiration():
         out.append({"name": name.strip(), **({"link": link.strip()} if link.strip() else {})})
     return out
 
+def spickzettel(p):
+    wo = str(p.relative_to(ROOT))
+    d = yaml.safe_load(p.read_text())
+    erlaubt = {"name", "untertitel", "spalten", "zeilen", "notiz", "quelle"}
+    if set(d) - erlaubt: fehler.append(f"{wo}: unbekannte Felder {set(d) - erlaubt}")
+    sp, ze = d.get("spalten"), d.get("zeilen")
+    if not d.get("name") or not isinstance(sp, list) or not isinstance(ze, list) or not ze:
+        fehler.append(f"{wo}: name, spalten und zeilen (Listen) nötig"); return None
+    if any(isinstance(x, (dict, list)) for x in sp):
+        fehler.append(f"{wo}: spalten nur Text (Doppelpunkt? in Anführungszeichen setzen)"); return None
+    for i, z in enumerate(ze):
+        if not isinstance(z, list) or len(z) != len(sp) or any(isinstance(x, (dict, list)) for x in z):
+            fehler.append(f"{wo} Zeile {i+1}: braucht {len(sp)} Werte (Text) wie spalten"); return None
+    return {"id": p.stem, "name": d["name"], "untertitel": d.get("untertitel", ""),
+            "spalten": [str(x) for x in sp], "zeilen": [["" if x is None else str(x) for x in z] for z in ze],
+            "notiz": d.get("notiz", ""), "quelle": d.get("quelle", "")}
+
 def main():
     dateien = sorted((ROOT / "rezepte").glob("*/*.yaml"))
     rez = [r for p in dateien if (r := rezept(p))]
+    spick = sorted((s for p in sorted((ROOT / "spickzettel").glob("*.yaml")) if (s := spickzettel(p))),
+                   key=lambda s: s["name"].lower())
     ids = [r["id"] for r in rez]
     for i in {x for x in ids if ids.count(x) > 1}: fehler.append(f"Dateiname doppelt: {i}")
     if fehler:
         print("Fehler:\n  " + "\n  ".join(fehler)); sys.exit(1)
     rez.sort(key=lambda r: (list(KATEGORIEN.values()).index(r["kategorie"]), r["name"].lower()))
     data = {"kategorien": [k for k in KATEGORIEN.values() if any(r["kategorie"] == k for r in rez)],
-            "rezepte": rez, "inspiration": inspiration()}
-    print(f"ok: {len(rez)} Rezepte, {len(data['inspiration'])} Ideen")
+            "rezepte": rez, "spickzettel": spick, "inspiration": inspiration()}
+    print(f"ok: {len(rez)} Rezepte, {len(spick)} Spickzettel, {len(data['inspiration'])} Ideen")
     if "--check" in sys.argv: return
     dist = ROOT / "dist"
     tmp = ROOT / ".dist-neu"

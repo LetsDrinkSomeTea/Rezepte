@@ -88,3 +88,7 @@
 - Nicht als Werkbank-App, sondern eigene Seite. Optionen: VPS mit Passwort / GitHub Pages öffentlich
 - Empfehlung: VPS (privat). **Wahl: GitHub Pages, öffentlich** (Action baut bei Push auf main)
 - Dunkelmodus „nicht stimmig“ → **warmes Anthrazit** (Grund #201F1D, Schrift #ECE6DA, Randlinie #B9776A)
+
+## D22 – Gehzeiten im Kalender, Zeiten im Rezept (2026-12-22)
+- Kalender C40: A Gehzeiten als Block / B nur „Teig ist fertig“ / C einzeln ab jetzt. **Wahl: A** (aktive Schritte nicht mehr als Termin)
+- Rezeptseite C40: 1 eine Liste mit Dauer + Uhrzeit / 2 Zubereitung und Zeitplan getrennt. **Wahl: 1**

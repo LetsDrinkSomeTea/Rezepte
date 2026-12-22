@@ -9,7 +9,7 @@ const ICON = {
 };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let DATA = { rezepte: [], kategorien: [], spickzettel: [], inspiration: [] };
-const state = { q: '', kat: '', faktor: {}, ziel: {} };
+const state = { q: '', kat: '', faktor: {}, ziel: {}, ab: {} };
 
 // ---------- Zahlen
 const BRUCH = { 0.25: '¼', 0.33: '⅓', 0.5: '½', 0.67: '⅔', 0.75: '¾' };
@@ -114,8 +114,9 @@ function rezept(r) {
   });
   const w = $app.querySelector('.wach'); if (w) w.onclick = async () => { await wake.toggle(); rezept(r); };
   const inp = $app.querySelector('.plan input');
-  if (inp) inp.onchange = () => { if (inp.value) { state.ziel[r.id] = inp.value; rezept(r); } };
-  const cal = $app.querySelector('.plan .knopf');
+  if (inp) inp.onchange = () => { if (inp.value) { state.ziel[r.id] = inp.value; delete state.ab[r.id]; rezept(r); } };
+  $app.querySelectorAll('.plan [data-ab]').forEach(b => b.onclick = () => { abJetzt(r, Number(b.dataset.ab)); rezept(r); });
+  const cal = $app.querySelector('.plan .kal');
   if (cal) cal.onclick = () => ics(r, planen(r));
 }
 
@@ -125,8 +126,18 @@ function zielwert(r) {
   // Vorschlag: heute 18 Uhr, sonst morgen 18 Uhr (wenn der Start schon vorbei wäre)
   const d = new Date(); d.setHours(18, 0, 0, 0);
   if (d - r.zeit * 60000 < Date.now()) d.setDate(d.getDate() + 1);
+  return lokal(d);
+}
+// Wert für datetime-local
+function lokal(d) {
   const p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+// Schritt i beginnt jetzt: Ziel = jetzt + Restzeit. Frühere Schritte gelten als erledigt.
+function abJetzt(r, i) {
+  const rest = r.schritte.slice(i).reduce((sum, s, j) => sum + (s.parallel && j > 0 ? 0 : s.dauer), 0);
+  state.ziel[r.id] = lokal(new Date(Date.now() + rest * 60000));
+  state.ab[r.id] = i;
 }
 function planen(r) {
   const ziel = new Date(zielwert(r));
@@ -142,13 +153,15 @@ function planen(r) {
 }
 function planHtml(r) {
   const { ziel, schritte } = planen(r);
-  const mehrtaegig = schritte[0].start.toDateString() !== ziel.toDateString();
+  const ab = state.ab[r.id] ?? 0;
+  const mehrtaegig = schritte[ab].start.toDateString() !== ziel.toDateString();
   const zeit = d => (mehrtaegig ? tag(d) + ' ' : '') + hm(d);
   return `<div class="plan"><p class="k">${esc(r.zeitText)} gesamt${r.ruheText ? `, davon ${esc(r.ruheText)} Gehzeit` : ''}</p>
   <label class="k">Fertig am <input type="datetime-local" value="${zielwert(r)}"></label>
-  <div class="m"><ol>${schritte.map(s => `<li class="${s.ruhe ? 'r' : ''}"><span class="t">${schrittzeit(s)}<time>${zeit(s.start)}</time></span><span>${esc(s.text)}</span></li>`).join('')}
+  <button type="button" class="knopf leise" data-ab="0">Jetzt beginnen</button>
+  <div class="m"><ol>${schritte.map((s, i) => `<li class="${s.ruhe ? 'r' : ''}${i < ab ? ' vorbei' : ''}"><span class="t">${schrittzeit(s)}${i < ab ? '' : `<time>${zeit(s.start)}</time>`}</span><span>${esc(s.text)}${i ? ` <button type="button" class="ab" data-ab="${i}" aria-label="ab hier: ${esc(s.kurz || s.text)}">ab hier</button>` : ''}</span></li>`).join('')}
   <li><span class="t">${zeit(ziel)}</span><span>fertig</span></li></ol></div>
-  ${r.ruheText ? '<button type="button" class="knopf">Gehzeiten in den Kalender</button>' : ''}</div>`;
+  ${schritte.some((s, i) => s.ruhe && i >= ab) ? '<button type="button" class="knopf kal">Gehzeiten in den Kalender</button>' : ''}</div>`;
 }
 
 // .ics: ein Termin je Gehzeit, Erinnerung am Ende (ohne Zeitzone = Ortszeit des Handys).
@@ -160,7 +173,7 @@ function ics(r, { ziel, schritte }) {
   const t = s => s.replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
   const kurz = s => s.kurz || s.text;
   const ev = schritte.map((s, i) => {
-    if (!s.ruhe) return null;
+    if (!s.ruhe || i < (state.ab[r.id] ?? 0)) return null;
     const rest = schritte.slice(i + 1), naechste = rest.findIndex(x => x.ruhe);
     const folge = naechste < 0 ? rest : rest.slice(0, naechste);
     const danach = folge.filter(x => !x.parallel).map(kurz);

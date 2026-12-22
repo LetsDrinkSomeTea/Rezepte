@@ -92,3 +92,4 @@
 ## D22 – Gehzeiten im Kalender, Zeiten im Rezept (2026-12-22)
 - Kalender C40: A Gehzeiten als Block / B nur „Teig ist fertig“ / C einzeln ab jetzt. **Wahl: A** (aktive Schritte nicht mehr als Termin)
 - Rezeptseite C40: 1 eine Liste mit Dauer + Uhrzeit / 2 Zubereitung und Zeitplan getrennt. **Wahl: 1**
+- Zusätzlich gewünscht: Knopf **„Jetzt beginnen“** und **„ab hier“** je Schritt (Plan ab jetzt neu rechnen, frühere Schritte erledigt)

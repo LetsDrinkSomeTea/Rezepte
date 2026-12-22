@@ -15,9 +15,9 @@ schritte:
   - {text: "Dehnen und falten, rund schleifen", dauer: 5}
   - {text: "Stockgare in leicht geölter, luftdicht verschlossener Schüssel bei Raumtemperatur", kurz: "Stockgare, RT", dauer: 1080, ruhe: true}
   - {text: "Teig stürzen, dritteln (je ca. 280 g), dehnen, falten, rund schleifen", kurz: Teiglinge formen, dauer: 10}
-  - {text: "Stückgare luftdicht abgedeckt", kurz: Stückgare, dauer: 300, ruhe: true}
+  - {text: "Stückgare luftdicht abgedeckt", kurz: Stückgare, dauer: 300, spanne: [240, 360], ruhe: true}
   - {text: "Pizzaofen bzw. Backofen auf Maximum vorheizen", kurz: Ofen vorheizen, dauer: 45, parallel: true}
   - {text: "Teigling auf Semola ausziehen, Luft in den Rand drücken, belegen", kurz: Ausziehen und belegen, dauer: 5}
   - {text: "Ca. 90 s im Pizzaofen, sonst bei maximaler Hitze im Haushaltsofen backen", kurz: Backen, dauer: 2}
-notiz: "65 % Hydration, 3 % Salz. Stückgare 4–6 h, hier 5 h angesetzt."
+notiz: "65 % Hydration, 3 % Salz."
 quelle: Instagram @teichners_pizza_palace

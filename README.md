@@ -40,6 +40,7 @@ zutaten:
 schritte:
   - Kurzer Schritt als Text
   - {text: Gehen lassen, dauer: 90, ruhe: true}            # Wartezeit (kursiv)
+  - {text: Gehen lassen, dauer: 45, spanne: [30, 60], ruhe: true}   # Anzeige „30–60 Min.“, geplant wird mit dauer
   - {text: "Ofen auf 220 °C vorheizen", kurz: Ofen vorheizen, dauer: 30, parallel: true}
 notiz: Erfahrungen, Bewertung
 hinweis: Unklarheit im Original, sichtbar oben im Rezept
@@ -48,6 +49,8 @@ quelle: https://…                    # oder Text
 
 - Mengeneinheiten: `g`, `ml`, `cl`, `TL`, `EL`, `Pck.`, `Prise`, `Würfel`, `Blatt`, leer = Stück. Ab 1000 zeigt die App kg/l.
 - Zeitplan (nur bei `teig: true`): Jeder Schritt braucht `dauer` (Minuten). `parallel` endet, wenn der nächste Schritt beginnt.
+  Zeitangaben nicht in den `text` schreiben, die App zeigt `dauer` bzw. `spanne` links daneben.
+- Kalender-Export: ein Termin je Gehzeit (`ruhe: true`) mit Erinnerung am Ende; die Schritte danach stehen in der Beschreibung.
 - Frischhefe in Gramm angeben, die App zeigt die Würfel dazu (1 Würfel = 42 g).
 
 ## Spickzettelformat

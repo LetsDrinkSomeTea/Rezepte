@@ -17,12 +17,12 @@ zutaten:
   - [null, "", "Flüssige Butter (optional, nach dem Backen)"]
 schritte:
   - {text: "Alle Zutaten außer Schokodrops glatt verkneten", kurz: Kneten, dauer: 10}
-  - {text: "Abgedeckt gehen lassen, bis sich der Teig verdoppelt hat (1,5–2 h)", kurz: Stockgare, dauer: 105, ruhe: true}
+  - {text: "Abgedeckt gehen lassen, bis sich der Teig verdoppelt hat", kurz: Stockgare, dauer: 105, spanne: [90, 120], ruhe: true}
   - {text: "Schokodrops von Hand einarbeiten", dauer: 5}
   - {text: "In 24 Stücke à 86 g teilen, rund schleifen, dicht an dicht aufs Blech setzen (4 × 6)", kurz: Teilen und formen, dauer: 15}
-  - {text: "Abgedeckt gehen lassen, bis sie aneinanderstoßen (30–60 Min.)", kurz: Stückgare, dauer: 45, ruhe: true}
+  - {text: "Abgedeckt gehen lassen, bis sie aneinanderstoßen", kurz: Stückgare, dauer: 45, spanne: [30, 60], ruhe: true}
   - {text: "Ofen auf 180 °C Ober-/Unterhitze vorheizen", kurz: Ofen vorheizen, dauer: 20, parallel: true}
   - {text: "Mit Eigelb-Milch bestreichen", kurz: Bestreichen, dauer: 3}
-  - {text: "Goldbraun backen bei 180 °C O/U (25–30 Min.), optional sofort mit flüssiger Butter bestreichen", kurz: "Backen, 180 °C", dauer: 28}
+  - {text: "Goldbraun backen bei 180 °C O/U, optional sofort mit flüssiger Butter bestreichen", kurz: "Backen, 180 °C", dauer: 28, spanne: [25, 30]}
 notiz: "Ohne Eier laut Autor auch gut, mit Eiern deutlich fluffiger."
 quelle: "Reel @baehrlybaked"

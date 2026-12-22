@@ -41,7 +41,13 @@ function dauer(m) {
   return r ? `${h} Std. ${r} Min.` : (h === 1 ? '1 Std.' : h + ' Std.');
 }
 const prozent = v => (v < 1 ? v.toLocaleString('de-DE', { maximumFractionDigits: 1 }) : Math.round(v)) + ' %';
-const kurzzeit = m => m < 60 ? m + ' Min.' : bruch(m / 60) + ' Std.';
+const kurzzeit = m => m < 60 || m % 15 ? dauer(m) : bruch(m / 60) + ' Std.';
+// Dauer eines Schritts; mit spanne [von, bis] als Bereich („30–60 Min.“, „1½–2 Std.“)
+function schrittzeit({ dauer: d, spanne }) {
+  if (!spanne) return kurzzeit(d);
+  const [von, bis] = spanne;
+  return von < 60 ? `${von}–${bis} Min.` : `${bruch(von / 60)}–${bruch(bis / 60)} Std.`;
+}
 const hm = d => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 const tag = d => d.toLocaleDateString('de-DE', { weekday: 'short' });
 
@@ -98,7 +104,7 @@ function rezept(r) {
 
   if (r.plan) html += planHtml(r);
   else if (r.schritte.length) html += `<p class="k">Zubereitung</p><div class="m"><ol class="st">${r.schritte.map((s, i) =>
-    `<li class="${s.ruhe ? 'r' : ''}"><span class="nr">${i + 1}</span><span>${esc(s.text)}${s.dauer ? `, ${dauer(s.dauer)}` : ''}</span></li>`).join('')}</ol></div>`;
+    `<li class="${s.ruhe ? 'r' : ''}"><span class="nr">${i + 1}</span><span>${esc(s.text)}${s.dauer ? `, ${s.spanne ? schrittzeit(s) : dauer(s.dauer)}` : ''}</span></li>`).join('')}</ol></div>`;
   if (r.notiz) html += `<p class="notiz">${esc(r.notiz)}</p>`;
   if (r.quelle) html += `<p class="quelle">Quelle: ${/^https?:/.test(r.quelle) ? `<a href="${esc(r.quelle)}" rel="noopener" target="_blank">${esc(new URL(r.quelle).hostname.replace(/^www\./, ''))}</a>` : esc(r.quelle)}</p>`;
   $app.innerHTML = html;
@@ -138,30 +144,38 @@ function planHtml(r) {
   const { ziel, schritte } = planen(r);
   const mehrtaegig = schritte[0].start.toDateString() !== ziel.toDateString();
   const zeit = d => (mehrtaegig ? tag(d) + ' ' : '') + hm(d);
-  return `<div class="plan"><p class="k">Zeitplan, fertig am</p><input type="datetime-local" value="${zielwert(r)}" aria-label="fertig am">
-  <div class="m"><ol>${schritte.map(s => `<li class="${s.ruhe ? 'r' : ''}"><time>${zeit(s.start)}</time><span>${esc(s.kurz || s.text)}${s.dauer ? `, ${kurzzeit(s.dauer)}` : ''}</span></li>`).join('')}
-  <li><time>${zeit(ziel)}</time><span>fertig</span></li></ol></div>
-  <button type="button" class="knopf">In den Kalender</button></div>`;
+  return `<div class="plan"><p class="k">${esc(r.zeitText)} gesamt${r.ruheText ? `, davon ${esc(r.ruheText)} Gehzeit` : ''}</p>
+  <label class="k">Fertig am <input type="datetime-local" value="${zielwert(r)}"></label>
+  <div class="m"><ol>${schritte.map(s => `<li class="${s.ruhe ? 'r' : ''}"><span class="t">${schrittzeit(s)}<time>${zeit(s.start)}</time></span><span>${esc(s.text)}</span></li>`).join('')}
+  <li><span class="t">${zeit(ziel)}</span><span>fertig</span></li></ol></div>
+  ${r.ruheText ? '<button type="button" class="knopf">Gehzeiten in den Kalender</button>' : ''}</div>`;
 }
 
-// .ics: ein Termin je Schritt mit Erinnerung zum Start (ohne Zeitzone = Ortszeit des Handys).
+// .ics: ein Termin je Gehzeit, Erinnerung am Ende (ohne Zeitzone = Ortszeit des Handys).
+// Die aktiven Schritte bis zur nächsten Gehzeit stehen in der Beschreibung.
 function ics(r, { ziel, schritte }) {
   const p = n => String(n).padStart(2, '0');
   const f = d => `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
   const now = new Date(), stamp = `${now.getUTCFullYear()}${p(now.getUTCMonth() + 1)}${p(now.getUTCDate())}T${p(now.getUTCHours())}${p(now.getUTCMinutes())}00Z`;
-  const t = s => s.replace(/[\\;,]/g, m => '\\' + m);
-  // Nur aktive Schritte werden Termine; die folgende Ruhezeit steht in der Beschreibung.
+  const t = s => s.replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const kurz = s => s.kurz || s.text;
   const ev = schritte.map((s, i) => {
-    if (s.ruhe) return null;
-    const danach = [];
-    for (let j = i + 1; j < schritte.length && schritte[j].ruhe; j++) danach.push(`${schritte[j].kurz || schritte[j].text}, ${dauer(schritte[j].dauer)}`);
-    const text = s.text + (danach.length ? `. Danach: ${danach.join('; ')}` : '');
+    if (!s.ruhe) return null;
+    const rest = schritte.slice(i + 1), naechste = rest.findIndex(x => x.ruhe);
+    const folge = naechste < 0 ? rest : rest.slice(0, naechste);
+    const danach = folge.filter(x => !x.parallel).map(kurz);
+    const text = [
+      ...(s.spanne ? [`Gehzeit ${schrittzeit(s)}`] : []),
+      ...folge.filter(x => x.parallel).map(x => `${hm(x.start)} Uhr: ${kurz(x)}`),
+      ...(danach.length ? [`Danach: ${danach.join('; ')}`] : []),
+    ].join('\n');
+    const titel = t(`${r.name}: ${kurz(s)}`);
     return [
-    'BEGIN:VEVENT', `UID:${r.id}-${f(ziel)}-${i}@rezepte`, `DTSTAMP:${stamp}`,
-    `DTSTART:${f(s.start)}`, `DTEND:${f(new Date(s.start.getTime() + (s.dauer || 5) * 60000))}`,
-    `SUMMARY:${t(`${r.name}: ${s.kurz || s.text}`)}`, `DESCRIPTION:${t(text)}`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0M', `DESCRIPTION:${t(`${r.name}: ${s.kurz || s.text}`)}`, 'END:VALARM', 'END:VEVENT',
-  ].join('\r\n');
+      'BEGIN:VEVENT', `UID:${r.id}-${f(ziel)}-${i}@rezepte`, `DTSTAMP:${stamp}`,
+      `DTSTART:${f(s.start)}`, `DTEND:${f(new Date(s.start.getTime() + s.dauer * 60000))}`,
+      `SUMMARY:${titel}`, `DESCRIPTION:${t(text)}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER;RELATED=END:PT0M', `DESCRIPTION:${titel}`, 'END:VALARM', 'END:VEVENT',
+    ].join('\r\n');
   }).filter(Boolean);
   const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//rezepte//DE', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');

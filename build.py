@@ -29,11 +29,16 @@ def schritt(s, wo):
         return {"text": s}
     if not isinstance(s, dict) or "text" not in s:
         fehler.append(f"{wo}: Schritt braucht text: {s!r}"); return None
-    erlaubt = {"text", "kurz", "dauer", "ruhe", "parallel"}
+    erlaubt = {"text", "kurz", "dauer", "spanne", "ruhe", "parallel"}
     if set(s) - erlaubt:
         fehler.append(f"{wo}: unbekannte Felder {set(s) - erlaubt}")
     if "dauer" in s and not isinstance(s["dauer"], (int, float)):
         fehler.append(f"{wo}: dauer in Minuten angeben")
+    if "spanne" in s:
+        sp = s["spanne"]
+        if not (isinstance(sp, list) and len(sp) == 2 and all(isinstance(x, (int, float)) for x in sp)
+                and isinstance(s.get("dauer"), (int, float)) and sp[0] < sp[1] and sp[0] <= s["dauer"] <= sp[1]):
+            fehler.append(f"{wo}: spanne muss [von, bis] in Minuten sein und dauer enthalten")
     return {k: s[k] for k in erlaubt if k in s}
 
 def zeit_text(m):
@@ -61,13 +66,14 @@ def rezept(p):
     if plan and not all(s.get("dauer") for s in sch):
         fehler.append(f"{wo}: Für den Zeitplan braucht jeder Schritt eine dauer")
     zeit = d.get("zeit") or sum(s.get("dauer", 0) for s in sch if not s.get("parallel"))
+    ruhe = sum(s.get("dauer", 0) for s in sch if s.get("ruhe"))
     if not zeit: fehler.append(f"{wo}: zeit fehlt (Minuten) und lässt sich nicht aus den Schritten berechnen")
     kat = p.parent.name
     if kat not in KATEGORIEN: fehler.append(f"{wo}: unbekannte Kategorie {kat} (erlaubt: {', '.join(KATEGORIEN)})")
     return {"id": p.stem, "kategorie": KATEGORIEN.get(kat, kat), "name": d["name"], "untertitel": d.get("untertitel", ""),
             "menge": {"zahl": m["zahl"], "einheit": m["einheit"], "mehrzahl": m.get("mehrzahl", m["einheit"]),
                       "schritt": m.get("schritt", 1), "geschaetzt": bool(m.get("geschaetzt"))},
-            "teig": teig, "mehlBasis": mehl, "plan": plan, "zeit": zeit, "zeitText": zeit_text(zeit),
+            "teig": teig, "mehlBasis": mehl, "plan": plan, "zeit": zeit, "zeitText": zeit_text(zeit), "ruheText": zeit_text(ruhe) if ruhe else "",
             "zutaten": zut, "schritte": sch, "notiz": d.get("notiz", ""), "hinweis": d.get("hinweis", ""), "quelle": d.get("quelle", "")}
 
 def inspiration():

@@ -1,0 +1,25 @@
+name: Vanillekipferl ohne Mandeln
+untertitel: Mürbeteig, nussfrei
+zeit: 130
+menge: {zahl: 50, einheit: Kipferl, mehrzahl: Kipferl, schritt: 5}
+zutaten:
+  - gruppe: Teig
+  - [200, g, Mehl 405]
+  - [70, g, Puderzucker]
+  - [1, Prise, Salz]
+  - [100, g, Butter, in Stücken]
+  - [1, "", Eigelb, Größe M]
+  - [2, TL, Vanilleextrakt]
+  - gruppe: Zum Wälzen
+  - [150, g, Puderzucker, gesiebt]
+  - [3, Pck., Bourbon-Vanillezucker]
+schritte:
+  - Mehl, Puderzucker und Salz sieben, mit der Butter krümelig kneten, dann Eigelb und Vanilleextrakt unterkneten.
+  - Zu einer langen Rolle formen und in Folie wickeln.
+  - {text: Kalt stellen, dauer: 60, ruhe: true}
+  - In 1 cm breite Scheiben schneiden, zu Kipferln formen, aufs Blech setzen und bis zum Backen kühlen.
+  - Ofen auf 180 °C Ober-/Unterhitze (Umluft 160 °C) vorheizen. Puderzucker und Vanillezucker mischen.
+  - {text: "Backen, bis die Spitzen leicht bräunen", dauer: 10}
+  - Noch heiß im Vanillezucker wälzen, auf einem Blech auskühlen lassen.
+notiz: 50 Stück heißt nur etwa 8 g Teig je Kipferl; in den Kommentaren kam jemand auf höchstens 20. Kühl in der Blechdose ca. 4 Wochen haltbar, nach einigen Tagen schön mürbe.
+quelle: https://www.einfachbacken.de/rezepte/vanillekipferl-ohne-mandeln-so-wird-der-teig-perfekt

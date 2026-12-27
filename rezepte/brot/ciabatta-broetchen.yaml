@@ -1,0 +1,27 @@
+name: Ciabatta-Brötchen
+untertitel: Ohne Kneten, 79 % Wasser
+menge: {zahl: 8, einheit: Brötchen, mehrzahl: Brötchen, schritt: 4}
+teig: true
+zutaten:
+  - [410, g, Weizenmehl 550, oder Dinkelmehl 630, {mehl: true}]
+  - [70, g, Dinkelvollkornmehl, {mehl: true}]
+  - [380, g, Wasser, lauwarm]
+  - [5, g, Frischhefe]
+  - [20, g, Olivenöl]
+  - [10, g, Salz]
+  - [null, "", "Olivenöl für die Oberfläche, Mehl für die Arbeitsfläche"]
+schritte:
+  - {text: "Hefe im Wasser auflösen, Öl, Mehl und Salz nur unterrühren, Oberfläche ölen und abdecken", kurz: Teig verrühren, dauer: 10}
+  - {text: Ruhen lassen, dauer: 30, ruhe: true}
+  - {text: "Dehnen und falten (1. Mal)", dauer: 2}
+  - {text: Ruhen lassen, dauer: 30, ruhe: true}
+  - {text: "Dehnen und falten (2. Mal)", dauer: 2}
+  - {text: Ruhen lassen, dauer: 30, ruhe: true}
+  - {text: "Dehnen und falten (3. Mal)", dauer: 2}
+  - {text: "Gehen lassen, bis sich der Teig etwa verdoppelt hat", kurz: Stockgare, dauer: 90, spanne: [60, 120], ruhe: true}
+  - {text: "Auf die gut bemehlte Fläche geben, 8 Brötchen abstechen, nicht mehr kneten", kurz: Abstechen, dauer: 10}
+  - {text: "Ofen mit Backstein (Original: Ofenzauberer) auf unterster Schiene auf 240 °C Ober-/Unterhitze vorheizen", kurz: Ofen vorheizen, dauer: 45, parallel: true}
+  - {text: "Auf dem heißen Stein mit Dampf backen bei 240 °C O/U", kurz: "Backen mit Dampf, 240 °C", dauer: 15}
+  - {text: "Dampf ablassen, goldbraun fertig backen", kurz: Ausbacken ohne Dampf, dauer: 14, spanne: [12, 15]}
+notiz: "Zeiten für Stockgare und Vorheizen sind geschätzt, das Original nennt nur „bis verdoppelt“."
+quelle: "Reel (Konto nicht erkennbar)"

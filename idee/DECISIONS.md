@@ -93,3 +93,7 @@
 - Kalender C40: A Gehzeiten als Block / B nur „Teig ist fertig“ / C einzeln ab jetzt. **Wahl: A** (aktive Schritte nicht mehr als Termin)
 - Rezeptseite C40: 1 eine Liste mit Dauer + Uhrzeit / 2 Zubereitung und Zeitplan getrennt. **Wahl: 1**
 - Zusätzlich gewünscht: Knopf **„Jetzt beginnen“** und **„ab hier“** je Schritt (Plan ab jetzt neu rechnen, frühere Schritte erledigt)
+
+## D23 – Ballen beim Pizzateig (2026-12-30)
+- Optionen C54: A Größe umschalten / B gezeichnete Ballen / C beide Teilungen als Zeilen; danach C55: D Gesamtgewicht + Ballenzahl per +/−
+- Empfehlung: zuerst B, dann D. **Wahl: D** (Mehl in 250-g-Schritten, Ballenzahl frei, Ballengewicht ergibt sich)

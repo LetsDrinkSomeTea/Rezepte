@@ -31,6 +31,7 @@ name: Ciabatta
 untertitel: 80 % Wasser, v4          # kurz: Gerät, Version, Besonderheit
 menge: {zahl: 1, einheit: Brot, mehrzahl: Brote, schritt: 0.5, geschaetzt: false}
 teig: true                           # Bäckerprozente + Mehlangabe + Zeitplan
+ballen: true                         # nur mit teig: Gesamtgewicht + Ballenzahl wählbar; menge.zahl = übliche Ballenzahl
 zeit: 45                             # Minuten; bei Teig weglassen (Summe der Schritte)
 zutaten:
   - [290, g, Mehl 550, {mehl: true}] # [Menge, Einheit, Name, Notiz…, {Optionen}]
@@ -50,6 +51,8 @@ quelle: https://…                    # oder Text
 - Mengeneinheiten: `g`, `ml`, `cl`, `TL`, `EL`, `Pck.`, `Prise`, `Würfel`, `Blatt`, leer = Stück. Ab 1000 zeigt die App kg/l.
 - Zeitplan (nur bei `teig: true`): Jeder Schritt braucht `dauer` (Minuten). `parallel` endet, wenn der nächste Schritt beginnt.
   Zeitangaben nicht in den `text` schreiben, die App zeigt `dauer` bzw. `spanne` links daneben.
+- `ballen: true`: +/− ändert das Mehl in 250-g-Schritten, ein zweiter Regler die Ballenzahl. Das Teiggewicht ist die Summe
+  der Gramm-Zutaten bis zur ersten `gruppe`. `{ballen}` in `text`/`kurz` wird zu „3 Ballen à 280 g“ (Text in Anführungszeichen).
 - Kalender-Export: ein Termin je Gehzeit (`ruhe: true`) mit Erinnerung am Ende; die Schritte danach stehen in der Beschreibung.
 - Frischhefe in Gramm angeben, die App zeigt die Würfel dazu (1 Würfel = 42 g).
 

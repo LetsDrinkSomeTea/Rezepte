@@ -50,7 +50,7 @@ def zeit_text(m):
 def rezept(p):
     wo = str(p.relative_to(ROOT))
     d = yaml.safe_load(p.read_text())
-    erlaubt = {"name", "untertitel", "menge", "teig", "zeit", "zutaten", "schritte", "notiz", "hinweis", "quelle"}
+    erlaubt = {"name", "untertitel", "menge", "teig", "ballen", "zeit", "zutaten", "schritte", "notiz", "hinweis", "quelle"}
     if set(d) - erlaubt: fehler.append(f"{wo}: unbekannte Felder {set(d) - erlaubt}")
     for k in ("name", "menge", "zutaten"):
         if k not in d: fehler.append(f"{wo}: Feld {k} fehlt"); return None
@@ -62,6 +62,14 @@ def rezept(p):
     teig = bool(d.get("teig"))
     mehl = sum(z["menge"] or 0 for z in zut if z.get("mehl"))
     if teig and not mehl: fehler.append(f"{wo}: teig: true, aber keine Zutat mit {{mehl: true}}")
+    ballen = bool(d.get("ballen"))
+    if ballen and not (teig and isinstance(m["zahl"], int) and m["zahl"] > 0):
+        fehler.append(f"{wo}: ballen: true braucht teig: true und eine ganze Zahl in menge")
+    if not ballen and any("{ballen}" in s["text"] + s.get("kurz", "") for s in sch):
+        fehler.append(f"{wo}: {{ballen}} im Schritt nur mit ballen: true")
+    # Teiggewicht: alle Gramm-Zutaten bis zur ersten Gruppe (danach z. B. Belag)
+    ende = next((i for i, z in enumerate(zut) if "gruppe" in z), len(zut))
+    gewicht = sum(z["menge"] or 0 for z in zut[:ende] if z["einheit"] == "g")
     plan = any(s.get("dauer") for s in sch) and teig
     if plan and not all(s.get("dauer") for s in sch):
         fehler.append(f"{wo}: Für den Zeitplan braucht jeder Schritt eine dauer")
@@ -73,7 +81,7 @@ def rezept(p):
     return {"id": p.stem, "kategorie": KATEGORIEN.get(kat, kat), "name": d["name"], "untertitel": d.get("untertitel", ""),
             "menge": {"zahl": m["zahl"], "einheit": m["einheit"], "mehrzahl": m.get("mehrzahl", m["einheit"]),
                       "schritt": m.get("schritt", 1), "geschaetzt": bool(m.get("geschaetzt"))},
-            "teig": teig, "mehlBasis": mehl, "plan": plan, "zeit": zeit, "zeitText": zeit_text(zeit), "ruheText": zeit_text(ruhe) if ruhe else "",
+            "teig": teig, "mehlBasis": mehl, "ballen": ballen, "teigGewicht": gewicht, "plan": plan, "zeit": zeit, "zeitText": zeit_text(zeit), "ruheText": zeit_text(ruhe) if ruhe else "",
             "zutaten": zut, "schritte": sch, "notiz": d.get("notiz", ""), "hinweis": d.get("hinweis", ""), "quelle": d.get("quelle", "")}
 
 def inspiration():

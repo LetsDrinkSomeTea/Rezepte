@@ -1,0 +1,28 @@
+name: Rindfleisch-Brokkoli-Pfanne
+untertitel: mit grünen Bohnen und dunkler Sojasoße
+zeit: 30
+menge: {zahl: 2, einheit: Portion, mehrzahl: Portionen}
+zutaten:
+  - gruppe: Pfanne
+  - [300, g, Rinderhüfte]
+  - [2, EL, Sojasoße]
+  - [2, TL, Speisestärke]
+  - [2, "", Zwiebeln]
+  - [1, "", Brokkoli, klein]
+  - [80, g, Grüne Bohnen]
+  - [null, "", Öl zum Braten]
+  - gruppe: Dunkle Soße
+  - [4, EL, Sojasoße, hell]
+  - [3, EL, Sojasoße, dunkel, ersatzweise 2 TL Zucker]
+  - [1, EL, Sesamöl, geröstet]
+  - [50, ml, Gemüsebrühe]
+  - gruppe: Dazu
+  - [null, "", Jasminreis]
+schritte:
+  - Fleisch in dünne Streifen schneiden, mit Sojasoße und Stärke mischen, beiseitestellen. Reis aufsetzen.
+  - Gemüse klein schneiden, Bohnen nach Wunsch 5 Min. in Salzwasser vorkochen. Soßenzutaten verrühren.
+  - Brokkoli in Öl anbraten, Bohnen dazu, 4–5 Min. weiterbraten, herausnehmen.
+  - Fleisch in der sehr heißen Pfanne scharf anbraten, vor dem ersten Wenden ca. 3 Min. nicht bewegen. Zwiebeln mitbraten.
+  - Soße angießen, kurz aufkochen, Gemüse unterheben, abschmecken.
+notiz: Gesamtzeit geschätzt.
+quelle: "Reel @feedme_daily"

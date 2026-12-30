@@ -63,6 +63,9 @@ body { margin: 0; }
 .zt td.n { padding-left: 12px; }
 .zt em, .plan em { color: var(--mute); font-size: 15px; }
 .zt tr.g td.n { font-style: italic; color: var(--mute); padding-top: 12px; font-size: 15.5px; }
+.zt tr.luft td { padding-top: 10px; }
+.zt tr.sum td { border-top: 1px solid var(--ink); padding-top: 7px; }
+.scale.teilen { margin-top: 12px; }
 .k { font-style: italic; color: var(--mute); margin: 22px 0 6px; font-size: 15.5px; }
 .st { list-style: none; margin: 0; padding: 0; }
 .st li, .plan li { display: grid; grid-template-columns: var(--rand) 1fr; padding: 3px 0; }

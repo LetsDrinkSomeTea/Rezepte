@@ -9,7 +9,7 @@ const ICON = {
 };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let DATA = { rezepte: [], kategorien: [], spickzettel: [], inspiration: [] };
-const state = { q: '', kat: '', faktor: {}, ziel: {}, ab: {} };
+const state = { q: '', kat: '', faktor: {}, ballen: {}, ziel: {}, ab: {} };
 
 // ---------- Zahlen
 const BRUCH = { 0.25: '¼', 0.33: '⅓', 0.5: '½', 0.67: '⅔', 0.75: '¾' };
@@ -25,7 +25,7 @@ function menge(v, e) {
   if (e === 'g' || e === 'ml') {
     const r = v >= 100 ? Math.round(v / 5) * 5 : v >= 10 ? Math.round(v) : Math.round(v * 2) / 2;
     if (e === 'ml' && r >= 1000) return zahl(r / 1000) + ' l';
-    if (e === 'g' && r >= 1000) return zahl(r / 1000) + ' kg';
+    if (e === 'g' && r >= 1000) return (r / 1000).toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' kg';
     return zahl(r) + ' ' + e;
   }
   if (e === 'cl') return zahl(Math.round(v * 2) / 2) + ' cl';
@@ -79,38 +79,65 @@ function uebersicht() {
 const navi = aktiv => `<nav class="nav"><a href="#/" ${aktiv === 'r' ? 'aria-current="page"' : ''}>Rezepte</a><a href="#/spickzettel" ${aktiv === 's' ? 'aria-current="page"' : ''}>Spickzettel</a><a href="#/inspiration" ${aktiv === 'i' ? 'aria-current="page"' : ''}>Inspiration</a></nav>`;
 
 // ---------- Rezept
+// Teige mit ballen: true: +/− oben ändert das Mehl, der zweite Regler teilt den fertigen Teig auf.
+const MEHL_SCHRITT = 250;
+const teigGewicht = r => r.teigGewicht * (state.faktor[r.id] ?? 1);
+const ballenZahl = r => state.ballen[r.id] ?? r.menge.zahl;
+const ballenText = r => `${ballenZahl(r)} Ballen à ${Math.round(teigGewicht(r) / ballenZahl(r))} g`;
+// Schritte mit eingesetzter Teilung ({ballen} → „3 Ballen à 280 g“)
+function schritteVon(r) {
+  if (!r.ballen) return r.schritte;
+  const ein = t => t && t.replace('{ballen}', ballenText(r));
+  return r.schritte.map(s => ({ ...s, text: ein(s.text), kurz: ein(s.kurz) }));
+}
+function setzeFaktor(r, f) {
+  const alt = teigGewicht(r) / ballenZahl(r);
+  state.faktor[r.id] = f;
+  // Ballenzahl wächst mit, damit die Ballen etwa gleich schwer bleiben
+  if (r.ballen) state.ballen[r.id] = Math.max(1, Math.round(teigGewicht(r) / alt));
+}
 function rezept(r) {
   const f = state.faktor[r.id] ?? 1;
   const m = r.menge, anzahl = m.zahl * f;
   const einheit = anzahl === 1 ? m.einheit : (m.mehrzahl || m.einheit);
   let txt = `${zahl(anzahl)} ${esc(einheit)}`;
-  if (r.teig) txt += ` (${menge(r.mehlBasis * f, 'g')} Mehl)`;
+  if (r.ballen) txt = `${menge(r.mehlBasis * f, 'g')} Mehl`;
+  else if (r.teig) txt += ` (${menge(r.mehlBasis * f, 'g')} Mehl)`;
   if (m.geschaetzt) txt += ' <span class="est">geschätzt</span>';
-  const minF = m.schritt / m.zahl;
+  const minF = r.ballen ? MEHL_SCHRITT / r.mehlBasis : m.schritt / m.zahl;
 
-  const zeilen = r.zutaten.map(z => {
+  const zeile = z => {
     if (z.gruppe) return `<tr class="g"><td class="a"></td><td class="n">${esc(z.gruppe)}</td></tr>`;
     const extra = [...z.notizen];
     if (r.teig && z.menge != null && z.einheit === 'g') extra.unshift(prozent(z.menge / r.mehlBasis * 100));
     if (/frischhefe/i.test(z.name) && z.einheit === 'g' && z.menge * f >= 5) extra.push(bruch(z.menge * f / 42) + ' Würfel');
     return `<tr><td class="a">${esc(menge(z.menge == null ? null : z.menge * f, z.einheit))}</td><td class="n">${esc(z.name)}${extra.length ? ` <em>${esc(extra.join(', '))}</em>` : ''}</td></tr>`;
-  }).join('');
+  };
+  const tabelle = (l, summe = '') => `<div class="m"><table class="zt">${l.map(zeile).join('')}${summe}</table></div>`;
 
   let html = `<div class="top"><a class="back" href="#/">‹ Rezepte</a>${'wakeLock' in navigator ? `<button type="button" class="wach" aria-pressed="${!!wake.lock}" aria-label="Bildschirm anlassen">${ICON.wach}<span>${wake.lock ? 'bleibt an' : ''}</span></button>` : ''}</div>
   <div class="label"><div><h1>${esc(r.name)}</h1>${r.untertitel ? `<p>${esc(r.untertitel)}</p>` : ''}</div></div>
   <div class="scale"><button type="button" data-d="-1" aria-label="weniger" ${f - minF < minF - 1e-9 ? 'disabled' : ''}>${ICON.minus}</button><span>${txt}</span><button type="button" data-d="1" aria-label="mehr">${ICON.plus}</button></div>`;
   if (r.hinweis) html += `<p class="hinweis">${esc(r.hinweis)}</p>`;
-  html += `<div class="m"><table class="zt">${zeilen}</table></div>`;
+  if (r.ballen) { // Teig bis zur ersten Gruppe, dann Gesamtgewicht und Teilung, dann der Rest
+    const g = r.zutaten.findIndex(z => z.gruppe), ende = g < 0 ? r.zutaten.length : g;
+    html += tabelle(r.zutaten.slice(0, ende), `<tr class="luft"><td class="a"></td><td class="n"></td></tr><tr class="sum"><td class="a">${menge(teigGewicht(r), 'g')}</td><td class="n">Teig gesamt</td></tr>`)
+      + `<div class="scale teilen"><button type="button" data-n="-1" aria-label="weniger Ballen" ${ballenZahl(r) <= 1 ? 'disabled' : ''}>${ICON.minus}</button><span>${ballenText(r)}</span><button type="button" data-n="1" aria-label="mehr Ballen">${ICON.plus}</button></div>`;
+    if (ende < r.zutaten.length) html += tabelle(r.zutaten.slice(ende));
+  } else html += tabelle(r.zutaten);
 
   if (r.plan) html += planHtml(r);
-  else if (r.schritte.length) html += `<p class="k">Zubereitung</p><div class="m"><ol class="st">${r.schritte.map((s, i) =>
+  else if (r.schritte.length) html += `<p class="k">Zubereitung</p><div class="m"><ol class="st">${schritteVon(r).map((s, i) =>
     `<li class="${s.ruhe ? 'r' : ''}"><span class="nr">${i + 1}</span><span>${esc(s.text)}${s.dauer ? `, ${s.spanne ? schrittzeit(s) : dauer(s.dauer)}` : ''}</span></li>`).join('')}</ol></div>`;
   if (r.notiz) html += `<p class="notiz">${esc(r.notiz)}</p>`;
   if (r.quelle) html += `<p class="quelle">Quelle: ${/^https?:/.test(r.quelle) ? `<a href="${esc(r.quelle)}" rel="noopener" target="_blank">${esc(new URL(r.quelle).hostname.replace(/^www\./, ''))}</a>` : esc(r.quelle)}</p>`;
   $app.innerHTML = html;
 
-  $app.querySelectorAll('.scale button').forEach(b => b.onclick = () => {
-    state.faktor[r.id] = Math.max(minF, Math.round((f + b.dataset.d * minF) * 1000) / 1000); rezept(r);
+  $app.querySelectorAll('.scale [data-d]').forEach(b => b.onclick = () => {
+    setzeFaktor(r, Math.max(minF, Math.round((f + b.dataset.d * minF) * 1000) / 1000)); rezept(r);
+  });
+  $app.querySelectorAll('.scale [data-n]').forEach(b => b.onclick = () => {
+    state.ballen[r.id] = Math.max(1, ballenZahl(r) + Number(b.dataset.n)); rezept(r);
   });
   const w = $app.querySelector('.wach'); if (w) w.onclick = async () => { await wake.toggle(); rezept(r); };
   const inp = $app.querySelector('.plan input');
@@ -142,9 +169,9 @@ function abJetzt(r, i) {
 function planen(r) {
   const ziel = new Date(zielwert(r));
   let t = ziel.getTime();
-  const out = [];
-  for (let i = r.schritte.length - 1; i >= 0; i--) {
-    const s = r.schritte[i];
+  const out = [], alle = schritteVon(r);
+  for (let i = alle.length - 1; i >= 0; i--) {
+    const s = alle[i];
     if (s.parallel) { const next = out[0]; out.unshift({ ...s, start: new Date(next.start - s.dauer * 60000) }); continue; }
     t -= (s.dauer || 0) * 60000;
     out.unshift({ ...s, start: new Date(t) });
